@@ -1,0 +1,23 @@
+# The practice setup: nginx in front of a production build of the app.
+# Run from the repository root: docker compose -f practice/compose.yaml up --build
+name: shopify-test-practice
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: practice/app.Dockerfile
+    env_file: app.env
+    expose:
+      - "3000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - app
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
