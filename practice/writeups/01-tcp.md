@@ -49,7 +49,11 @@ In app.env, change loopback address to 0.0.0.0
 
 ## Catching it next time
 
+We should understand the boundary between each host and indicationg notes in CLI.
+
 ## What would have found it faster
+
+Overview the stucture of system , IP and ports
 
 ## Time and AI use
 
