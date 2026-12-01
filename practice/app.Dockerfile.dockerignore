@@ -1,0 +1,10 @@
+.git
+node_modules
+build
+.react-router
+.shopify
+.env
+.env.*
+prisma/*.sqlite
+prisma/*.sqlite-journal
+practice/certs
