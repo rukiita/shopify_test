@@ -63,7 +63,7 @@ Symptoms only. Each links to its issue and, once solved, its pull request. Probl
 | 0 | Tunnel | The Shopify admin opens `https://example.com`, then a tunnel URL that refuses to connect | #128 | | |
 | 1 | TCP | nginx answers 502 although the app has started | #132 | #133 | |
 | 2 | DNS | nginx does not start | #134 | #135 | |
-| 3 | Proxy | 502 Bad Gateway | | | |
+| 3 | Proxy | 502 Bad Gateway | #139 | #140 | |
 | 4 | Proxy | Only Sync returns 504, yet the data is saved | | | |
 | 5 | TLS | `curl` stops with a certificate error | | | |
 | 6 | HTTP | Every signed webhook is rejected with 401 | | | |
