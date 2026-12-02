@@ -1,6 +1,6 @@
-# Problem N: <symptom>
+# Problem 3: 502 Bad Gateway with both containers up
 
-Issue: #
+Issue: #139
 
 - Started: 15:56
 - Finished: HH:MM
@@ -31,6 +31,7 @@ app-1  | [react-router-serve] http://localhost:3000 (http://0.0.0.0:3000)
      A new hypothesis starts a new row. -->
 
 | Hypothesis | Check (command) | Result | So |
+|---|---|---|---|
 |port mismatch|In app.env, change 3000 to 3001|---|---|
 |port mismatch|In default.conf, change 3001 into 3000 | | |
 
