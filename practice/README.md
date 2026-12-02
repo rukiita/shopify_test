@@ -56,7 +56,7 @@ Stop with `docker compose -f practice/compose.yaml down`. The database lives ins
 
 ## Problems
 
-Symptoms only. Each links to its issue and, once solved, its pull request. Problems 0, 4, 7, 9, 10 and 11 involve pages under `/app` or the Shopify admin, so they also need the development store; their issues say how to run them.
+Symptoms only. Each links to its issue and, once solved, its pull request. Problems 0, 7, 9, 10 and 11 involve pages under `/app` or the Shopify admin, so they also need the development store; their issues say how to run them.
 
 | # | Layer | Symptom | Issue | PR | Time |
 |---|---|---|---|---|---|
