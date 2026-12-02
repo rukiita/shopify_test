@@ -1,6 +1,6 @@
-# Problem N: <symptom>
+# Problem 5: curl stops with a certificate error after the certificate was renewed
 
-Issue: #
+Issue: #143
 
 - Started: HH:MM
 - Finished: HH:MM
@@ -53,8 +53,14 @@ More details here: https://curl.se/docs/sslcerts.html
 
 ## Fix
 
-<!-- What changed, and proof that the original symptom is gone:
-     the command from Symptom run again, and its output now. -->
+docker compose -f practice/compose.yaml exec nginx nginx -s reload
+2026/12/02 14:48:12 [notice] 63#63: signal process started
+lukiita@iMac shopify_test % practice/scripts/send-webhook.sh
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Wed, 02 Dec 2026 14:48:20 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
 
 ## Catching it next time
 
