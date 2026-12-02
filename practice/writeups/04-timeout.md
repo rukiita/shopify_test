@@ -1,6 +1,6 @@
-# Problem N: <symptom>
+# Problem 4: Webhooks fail with 504 although the app finishes them
 
-Issue: #
+Issue: #141
 
 - Started: 17:00
 - Finished: HH:MM
@@ -46,7 +46,8 @@ nginx-1  | 192.168.65.1 - - [02/Dec/2026:07:55:21 +0000] "POST /webhooks/orders 
      A new hypothesis starts a new row. -->
 
 | Hypothesis | Check (command) | Result | So |
-|a webhook could be sent but app's process is something wrong|docker compose -f practice/compose.yaml logs app|app-1 | POST /webhooks/orders - - - - ms|---|
+|---|---|---|---|
+|a webhook could be sent but app's process is something wrong|docker compose -f practice/compose.yaml logs app|app-1 \| POST /webhooks/orders - - - - ms|---|
 |nginx was timedout|192.168.65.1 - - [02/Dec/2026:07:55:21 +0000] "POST /webhooks/orders HTTP/1.1" 504 167 "-" "curl/8.7.1" "-"|nginx timeout setting may be the root cause| check setting|
 |if I know a diffrence between real round-trip and nginx setting time,we can decide whether fixing nginx setting or app's process|time practice/scripts/send-webhook.sh|practice/scripts/send-webhook.sh 0.01s user 0.03s system 1% cpu 2.113 total| fix nginx setting|
 
