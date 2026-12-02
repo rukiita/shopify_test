@@ -2,37 +2,43 @@
 
 Issue: #
 
+<!-- Guidance is in comments like this one; it does not render, so it can stay.
+     Every claim points to a command and its output. -->
+
 ## Symptom
 
-What I saw, exactly: the command or page, and the output or error.
+<!-- The command or page, and the output or error, exactly as I saw it. -->
 
-## First hypothesis (no AI, written at HH:MM)
+## First hypothesis
 
-What I thought it was, and why.
+<!-- Before anything else, without AI: what I thought it was, and why. -->
 
 ## Investigation
 
-| Time | What I checked | Command | What it showed | Conclusion |
-|---|---|---|---|---|
-|  |  |  |  |  |
+| Time | Command | What it showed | Conclusion |
+|---|---|---|---|
+|  |  |  |  |
 
 ## Cause
 
-The layer, the component, and what was wrong.
+<!-- The layer, the component, and what was wrong. -->
 
 ## Fix
 
-What changed, and why it fixes the cause rather than the symptom.
+<!-- What changed, and why it removes the cause rather than the symptom. -->
 
 ## Catching it next time
 
-The test or check script added in this pull request, and that it fails with the problem's patch applied.
+<!-- What catches this failure, not how I should have looked for it:
+     the check script in this pull request, with its result with and without the patch,
+     or, if no short script fits, the existing signal that shows it and the command that reads it. -->
 
 ## What would have found it faster
 
-The clue I could have followed first.
+<!-- How I should have looked for it: the first command to run, and the clue that pointed to it. -->
 
 ## Time and AI use
 
+- First hypothesis written at: HH:MM
 - Total: N minutes
-- AI: not used / used at HH:MM for …
+- AI: not used / used from HH:MM for …
