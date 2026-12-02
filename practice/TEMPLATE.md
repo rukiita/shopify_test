@@ -2,43 +2,49 @@
 
 Issue: #
 
+- Started: HH:MM
+- Finished: HH:MM
+- Hints: none / <the hint, and when I took it>
+- AI: not used / used from HH:MM for …
+
 <!-- Guidance is in comments like this one; it does not render, so it can stay.
      Every claim points to a command and its output. -->
 
 ## Symptom
 
-<!-- The command or page, and the output or error, exactly as I saw it. -->
+<!-- The command I ran and its output or error, exactly as I saw it. -->
 
-## First hypothesis
-
-<!-- Before anything else, without AI: what I thought it was, and why. -->
+```
+$ <command>
+<output>
+```
 
 ## Investigation
 
-| Time | Command | What it showed | Conclusion |
+<!-- One row per check. The first hypothesis is written before anything else, without AI.
+     A new hypothesis starts a new row. -->
+
+| Hypothesis | Check (command) | Result | So |
 |---|---|---|---|
 |  |  |  |  |
 
 ## Cause
 
-<!-- The layer, the component, and what was wrong. -->
+- Layer:
+- Place: <!-- the file and line, or the component -->
+- What was wrong:
 
 ## Fix
 
-<!-- What changed, and why it removes the cause rather than the symptom. -->
+<!-- What changed, and proof that the original symptom is gone:
+     the command from Symptom run again, and its output now. -->
 
 ## Catching it next time
 
-<!-- What catches this failure, not how I should have looked for it:
-     the check script in this pull request, with its result with and without the patch,
+<!-- What would catch this failure before anyone sees the symptom?
+     The check script in this pull request, with its result with and without the patch,
      or, if no short script fits, the existing signal that shows it and the command that reads it. -->
 
 ## What would have found it faster
 
-<!-- How I should have looked for it: the first command to run, and the clue that pointed to it. -->
-
-## Time and AI use
-
-- First hypothesis written at: HH:MM
-- Total: N minutes
-- AI: not used / used from HH:MM for …
+<!-- Looking back at my own investigation: which check should have come first, and what clue pointed to it? -->
