@@ -2,37 +2,49 @@
 
 Issue: #
 
+- Started: HH:MM
+- Finished: HH:MM
+- Hints: none / <the hint, and when I took it>
+- AI: not used / used from HH:MM for …
+
+<!-- Guidance is in comments like this one; it does not render, so it can stay.
+     Every claim points to a command and its output. -->
+
 ## Symptom
 
-What I saw, exactly: the command or page, and the output or error.
+<!-- The command I ran and its output or error, exactly as I saw it. -->
 
-## First hypothesis (no AI, written at HH:MM)
-
-What I thought it was, and why.
+```
+$ <command>
+<output>
+```
 
 ## Investigation
 
-| Time | What I checked | Command | What it showed | Conclusion |
-|---|---|---|---|---|
-|  |  |  |  |  |
+<!-- One row per check. The first hypothesis is written before anything else, without AI.
+     A new hypothesis starts a new row. -->
+
+| Hypothesis | Check (command) | Result | So |
+|---|---|---|---|
+|  |  |  |  |
 
 ## Cause
 
-The layer, the component, and what was wrong.
+- Layer:
+- Place: <!-- the file and line, or the component -->
+- What was wrong:
 
 ## Fix
 
-What changed, and why it fixes the cause rather than the symptom.
+<!-- What changed, and proof that the original symptom is gone:
+     the command from Symptom run again, and its output now. -->
 
 ## Catching it next time
 
-The test or check script added in this pull request, and that it fails with the problem's patch applied.
+<!-- What would catch this failure before anyone sees the symptom?
+     The check script in this pull request, with its result with and without the patch,
+     or, if no short script fits, the existing signal that shows it and the command that reads it. -->
 
 ## What would have found it faster
 
-The clue I could have followed first.
-
-## Time and AI use
-
-- Total: N minutes
-- AI: not used / used at HH:MM for …
+<!-- Looking back at my own investigation: which check should have come first, and what clue pointed to it? -->
