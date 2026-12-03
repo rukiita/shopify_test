@@ -1,6 +1,6 @@
-# Problem N: <symptom>
+# Problem 7: A signed webhook gets 401 over HTTPS but 200 over HTTP
 
-Issue: #
+Issue: #146
 
 - Started: 16:53
 - Finished: HH:MM
@@ -44,6 +44,7 @@ app-1  | POST /webhooks/orders 500 - - 5.147 ms
      A new hypothesis starts a new row. -->
 
 | Hypothesis | Check (command) | Result | So |
+|---|---|---|---|
 |app's parse error|docker compose -f practice/compose.yaml logs app|Symptom|app's code|
 |app's process is no problem|check webhook.orders.ts|the process is correct|a webhook request or nginx proxy setting is wrong|
 |nginx proxy setting is wrong|check default.conf| proxy_pass_request_body off;proxy_set_header Content-Length "";|delete this setting|
@@ -60,9 +61,12 @@ app-1  | POST /webhooks/orders 500 - - 5.147 ms
 <!-- What changed, and proof that the original symptom is gone:
      the command from Symptom run again, and its output now. -->
 
-delete  
+delete
+
+```nginx
 proxy_pass_request_body off;
 proxy_set_header Content-Length "";
+```
 
 ## Catching it next time
 
