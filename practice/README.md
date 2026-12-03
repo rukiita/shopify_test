@@ -66,7 +66,7 @@ Symptoms only. Each links to its issue and, once solved, its pull request. Probl
 | 3 | Proxy | 502 Bad Gateway | #139 | #140 | |
 | 4 | Proxy | Webhooks fail with 504 although the app finishes them | #141 | #142 | |
 | 5 | TLS | `curl` stops with a certificate error | #143 | #144 | |
-| 6 | HTTP | Every signed webhook is rejected with 401 | | | |
+| 6 | HTTP | Every signed webhook is rejected with 401 | #145 | #147 | |
 | 7 | HTTP | Adding a tag treats the request body as empty | | | |
 | 8 | HTTP | After switching to HTTPS, the redirects never end | | | |
 | 9 | HTTP | The CSV stays old after a tag changes | | | |
