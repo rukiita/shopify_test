@@ -1,6 +1,6 @@
-# Problem N: <symptom>
+# Problem 8: Over HTTPS, the redirects never end
 
-Issue: #
+Issue: #149
 
 - Started:18:18
 - Finished: HH:MM
@@ -38,6 +38,7 @@ nginx-1  | 192.168.65.1 - - [03/Dec/2026:11:50:44 +0000] "POST /webhooks/orders 
      A new hypothesis starts a new row. -->
 
 | Hypothesis | Check (command) | Result | So |
+|---|---|---|---|
 |request body or proxy setting or app's process is something wrong|VERBOSE=1 practice/scripts/send-webhook.sh|HTTP/1.1 308 Permanent Redirect|check proxy setting,change http to https|
 |502|docker compose -f practice/compose.yaml logs nginx|SSL_do_handshake() failed|fix https|
 |proxy setting?|VERBOSE=1 practice/scripts/send-webhook.sh|HTTP/1.1 308 Permanent Redirect|check proxy setting|
