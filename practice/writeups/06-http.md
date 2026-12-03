@@ -1,6 +1,6 @@
-# Problem N: <symptom>
+# Problem 6: Every signed webhook is rejected with 401
 
-Issue: #
+Issue: #145
 
 - Started: 15:20
 - Finished: HH:MM
@@ -31,10 +31,10 @@ $ VERBOSE=1 practice/scripts/send-webhook.sh
      A new hypothesis starts a new row. -->
 
 | Hypothesis | Check (command) | Result | So |
+|---|---|---|---|
 |verification violation|VERBOSE=1 practice/scripts/send-webhook.sh|< HTTP/1.1 401 Unauthorized|check nginx|
 |app return 401 because nginx is just a proxy which doesnt have verification flow|docker compose -f practice/compose.yaml logs nginx|192.168.65.1 - - [03/Dec/2026:06:18:18 +0000] "POST /webhooks/orders HTTP/1.1" 401 5 "-" "curl/8.7.1" "-"|check app logs|
-|app's verification process is wrong|docker compose -f practice/compose.yaml logs app|app-1 | [webhook] received order 1001
-app-1 、POST /webhooks/orders 401 - - 17.594 ms|check the raw request body without changing|
+|app's verification process is wrong|docker compose -f practice/compose.yaml logs app|app-1 \| [webhook] received order 1001<br>app-1 、POST /webhooks/orders 401 - - 17.594 ms|check the raw request body without changing|
 
 ## Cause
 
@@ -50,6 +50,7 @@ app-1 、POST /webhooks/orders 401 - - 17.594 ms|check the raw request body with
 
 delete the subsequent process.
 
+```ts
 const headers = new Headers(incoming.headers);
 headers.delete("content-length");
 const request = new Request(incoming.url, {
@@ -57,6 +58,7 @@ method: incoming.method,
 headers,
 body: JSON.stringify(order, null, 2),
 });
+```
 
 ## Catching it next time
 
