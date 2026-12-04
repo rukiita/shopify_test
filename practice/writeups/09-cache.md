@@ -1,6 +1,6 @@
-# Problem N: <symptom>
+# Problem 9: The status page keeps showing the same time
 
-Issue: #
+Issue: #151
 
 - Started: 15:47
 - Finished: HH:MM
@@ -72,8 +72,11 @@ $ curl -s --cacert practice/certs/localhost.crt https://localhost:8443/status
 ```
 
 TODO: Caching still works for responses without instructions: two requests to / leave one line in the app log.
+
+```
 $ docker compose -f practice/compose.yaml logs app | grep -E "(GET|HEAD) / "
 app-1 | GET / 200 - - 19.879 ms
+```
 
 ## Catching it next time
 
