@@ -17,6 +17,10 @@ A place to practise debugging on this app, with the web fundamentals first: TCP,
 - If I use AI after that, the write-up says when and for what.
 - Every claim in a write-up points to a command and its output.
 
+### Lessons
+
+Ways of thinking that carry over from one problem to the next are collected in [engineering-thinking.md](engineering-thinking.md) (in Japanese). After each problem, I add what it taught me there.
+
 ## The setup
 
 ```mermaid
