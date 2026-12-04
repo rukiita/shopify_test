@@ -56,7 +56,7 @@ Stop with `docker compose -f practice/compose.yaml down`. The database lives ins
 
 ## Problems
 
-Symptoms only. Each links to its issue and, once solved, its pull request. Problems 0, 9, 10 and 11 involve pages under `/app` or the Shopify admin, so they also need the development store; their issues say how to run them.
+Symptoms only. Each links to its issue and, once solved, its pull request. Problems 0, 10 and 11 involve pages under `/app` or the Shopify admin, so they also need the development store; their issues say how to run them.
 
 | # | Layer | Symptom | Issue | PR | Time |
 |---|---|---|---|---|---|
@@ -69,7 +69,7 @@ Symptoms only. Each links to its issue and, once solved, its pull request. Probl
 | 6 | HTTP | Every signed webhook is rejected with 401 | #145 | #147 | |
 | 7 | HTTP | A signed webhook gets 401 over HTTPS but 200 over HTTP | #146 | #148 | |
 | 8 | HTTP | After switching to HTTPS, the redirects never end | #149 | #150 | |
-| 9 | HTTP | The CSV stays old after a tag changes | | | |
+| 9 | HTTP | The status page keeps showing the same time | #151 | #152 | |
 | 10 | Browser | Inside the Shopify admin, the app does not appear | | | |
 | 11 | Browser | Inside the Shopify admin, a setting is not kept | | | |
 | 12 | HTTP | The CSV opened in Excel shows Japanese tags as garbage | | | |
