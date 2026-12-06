@@ -307,7 +307,7 @@ How the design would change for production. None of this is built. The reasoning
 | 4 | Handled webhooks are not recorded: idempotent writes and the `updatedAt` check absorb repeated order webhooks, but a deletion webhook sent again deletes a reinstalled shop's data. | Record handled webhooks and skip repeats, and compare deletion webhooks with the time of install; this does not fully stop a resent delivery, because the delivery ID and the delivery time are headers, which the signature does not cover. | The same webhook can arrive more than once, and a deletion cannot be undone. |
 | 5 | Customer data is handled as in development: it is not encrypted at rest, data requests are only logged, and deletion webhooks depend on the session and fail with an expired token. | Encrypt at rest, answer data requests within the required time, and let deletion run on the signature alone, without the session. | These are platform requirements, and deletion must happen. |
 | 6 | Large data is handled in one piece: one page of 250 line items, the CSV built in memory within one request, and the sync run one order at a time. | Page through line items, stream the CSV or build it in the background and hand it over later, and run the sync as a background bulk fetch. | Large stores would lose data, slow down, or hold up other work. |
-| 7 | The app runs only on a developer's machine, and failures go unnoticed: there is no deployment configuration, CI or monitoring. | Automate build, test and deployment, monitor failed and rejected webhooks and alert on them, and keep secrets outside the code. | An unnoticed failure lasts until retries end and data is lost. |
+| 7 | The app runs only on a developer's machine, and failures go unnoticed: there is no deployment configuration or monitoring. | Automate build, test and deployment, monitor failed and rejected webhooks and alert on them, and keep secrets outside the code. | An unnoticed failure lasts until retries end and data is lost. |
 | 8 | Dependencies stay at the template's versions, with 6 known issues in production dependencies. | Update dependencies regularly and keep auditing them. | The packages with the current issues do not handle request data, but issues accumulate. |
 
 ## Development process
@@ -317,6 +317,8 @@ Requirements, their issues and the test naming are in [docs/requirements.md](doc
 - **Issue-first TDD ([CONTRIBUTING.md](CONTRIBUTING.md)):** a change starts from an issue with a test list. It is built test-first on its own branch and reaches `main` through a pull request that records what was run, the risks and how to roll back
 - **Code review ([REVIEW.md](REVIEW.md)):** a pull request is reviewed by an agent that did not write the code, with one fix-and-verify round. Merging is the author's decision
 - **Security review ([SECURITY_REVIEW.md](SECURITY_REVIEW.md)):** required when a pull request touches authentication, webhooks, customer data, Shopify writes, scopes, exports or dependencies
+
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs `npm ci`, `npx prisma generate`, `npm run lint`, `npm run typecheck` and `npm test` on GitHub Actions for every pull request and every push to `main`.
 
 ### Reading the commit history
 

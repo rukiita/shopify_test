@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Type checks and tests use the generated Prisma client.
+      - run: npx prisma generate
+      - run: npm run lint
+      - run: npm run typecheck
+      # The test database is built from prisma/migrations/ by test/setup/global-setup.ts,
+      # and vitest.config.ts sets its environment variables.
+      - run: npm test
